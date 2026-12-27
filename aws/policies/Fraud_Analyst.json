@@ -1,0 +1,24 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListQueues",
+      "Effect": "Allow",
+      "Action": "sqs:ListQueues",
+      "Resource": "*"
+    },
+    {
+      "Sid": "SeeQueueStatus",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl",
+        "sqs:ListQueueTags"
+      ],
+      "Resource": [
+        "arn:aws:sqs:<REGION>:<ACCOUNT>:fraud-dev-disputes",
+        "arn:aws:sqs:<REGION>:<ACCOUNT>:fraud-dev-disputes-failed"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+.env
+.venv/
+build/
+tests/
+__pycache__/
+*.zip

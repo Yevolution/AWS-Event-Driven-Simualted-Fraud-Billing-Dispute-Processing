@@ -1,0 +1,12 @@
+.env
+.env.local
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+build/
+lambda.zip
+aws/filled/
+trust.json
+.vscode/

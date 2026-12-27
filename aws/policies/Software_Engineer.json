@@ -1,0 +1,90 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FindThingsInTheConsole",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListAllMyBuckets",
+        "dynamodb:ListTables",
+        "lambda:ListFunctions",
+        "lambda:GetAccountSettings",
+        "sqs:ListQueues",
+        "logs:DescribeLogGroups",
+        "lambda:ListEventSourceMappings",
+        "cloudwatch:GetMetricData",
+        "cloudwatch:ListMetrics"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "SeeFileNamesAndBucketSettings",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket",
+        "s3:GetBucketLocation",
+        "s3:GetBucketVersioning",
+        "s3:GetEncryptionConfiguration"
+      ],
+      "Resource": "arn:aws:s3:::<BUCKET>"
+    },
+    {
+      "Sid": "ReadTable",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:DescribeContinuousBackups",
+        "dynamodb:DescribeTimeToLive"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:<REGION>:<ACCOUNT>:table/fraud-dev-disputes",
+        "arn:aws:dynamodb:<REGION>:<ACCOUNT>:table/fraud-dev-disputes/index/*"
+      ]
+    },
+    {
+      "Sid": "WorkOnLambdas",
+      "Effect": "Allow",
+      "Action": [
+        "lambda:Get*",
+        "lambda:List*",
+        "lambda:UpdateFunctionCode",
+        "lambda:UpdateFunctionConfiguration",
+        "lambda:InvokeFunction"
+      ],
+      "Resource": "arn:aws:lambda:<REGION>:<ACCOUNT>:function:fraud-dev-*"
+    },
+    {
+      "Sid": "ReadLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:<REGION>:<ACCOUNT>:log-group:/aws/lambda/fraud-dev-*"
+    },
+    {
+      "Sid": "CheckQueues",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl",
+        "sqs:ListQueueTags",
+        "sqs:ListDeadLetterSourceQueues"
+      ],
+      "Resource": [
+        "arn:aws:sqs:<REGION>:<ACCOUNT>:fraud-dev-disputes",
+        "arn:aws:sqs:<REGION>:<ACCOUNT>:fraud-dev-disputes-failed"
+      ]
+    },
+    {
+      "Sid": "NeverReadCustomerData",
+      "Effect": "Deny",
+      "Action": "kms:Decrypt",
+      "Resource": "<KEY_ARN>"
+    }
+  ]
+}

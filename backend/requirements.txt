@@ -1,0 +1,7 @@
+openpyxl>=3.1
+fastapi>=0.115
+uvicorn>=0.30
+boto3[crt]>=1.41
+python-dotenv>=1.0
+PyJWT[crypto]>=2.9
+cryptography>=43

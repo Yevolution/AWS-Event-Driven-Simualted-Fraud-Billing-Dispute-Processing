@@ -1,0 +1,32 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "UpdateDisputes",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:PutItem",
+        "dynamodb:UpdateItem"
+      ],
+      "Resource": "arn:aws:dynamodb:<REGION>:<ACCOUNT>:table/fraud-dev-disputes"
+    },
+    {
+      "Sid": "WorkTheQueue",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:ReceiveMessage",
+        "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes",
+        "sqs:ChangeMessageVisibility"
+      ],
+      "Resource": "arn:aws:sqs:<REGION>:<ACCOUNT>:fraud-dev-disputes"
+    },
+    {
+      "Sid": "Decrypt",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "<KEY_ARN>"
+    }
+  ]
+}

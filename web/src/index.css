@@ -1,0 +1,72 @@
+:root {
+  --ink: #1d2733;
+  --muted: #5a6776;
+  --line: #d8dee5;
+  --accent: #1f5f8b;
+  font: 15px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: #f5f7f9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2 { line-height: 1.25; margin: 0 0 0.5rem; }
+h2 { font-size: 1.15rem; }
+header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.75rem 1.5rem; background: #fff; border-bottom: 1px solid var(--line);
+}
+header strong { margin-right: auto; }
+main { padding: 1.5rem; max-width: 1280px; margin: 0 auto; }
+.center { max-width: 26rem; margin: 18vh auto 0; }
+
+button {
+  font: inherit; color: inherit; cursor: pointer;
+  padding: 0.35rem 0.8rem; background: #fff; border: 1px solid #b5bfca; border-radius: 6px;
+}
+button:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:focus-visible { outline: 3px solid #7db4d8; outline-offset: 1px; }
+
+.submit {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem;
+  padding: 1rem; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+}
+.submit label { font-weight: 600; }
+.submit input { flex: 1 1 14rem; min-width: 0; font: inherit; }
+.muted { color: var(--muted); }
+.error { color: #9b1c1c; }
+
+.columns { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem; margin-top: 1.5rem; }
+@media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } }
+.job {
+  display: grid; width: 100%; margin-bottom: 0.5rem; text-align: left; overflow-wrap: anywhere;
+}
+.job span { color: var(--muted); font-size: 0.85rem; }
+.job[aria-current="true"] { border-color: var(--accent); background: #e9f2f8; }
+
+article h2 { overflow-wrap: anywhere; }
+article > .muted { margin: 0; font-size: 0.85rem; overflow-wrap: anywhere; }
+.counts { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0; }
+.counts button { padding: 0.6rem 1rem; text-align: left; color: #000; background: #fff; }
+.counts strong { display: block; font-size: 1.5rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.counts button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.none { padding: 0 0.75rem; }
+.progress { display: block; margin-bottom: 1.25rem; }
+progress { display: block; width: 100%; height: 0.6rem; margin-top: 0.3rem; accent-color: var(--accent); }
+
+.scroll { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+.badge {
+  display: inline-block; padding: 0.05rem 0.5rem; border-radius: 4px; white-space: nowrap;
+  font-size: 0.85rem; font-weight: 600; background: #e6eaef; color: #3b4754;
+}
+.PASSED, .COMPLETED, .FINISHED { background: #dcf1e3; color: #17613a; }
+.FAILED, .REJECTED { background: #fbe3e3; color: #9b1c1c; }
+.IN_PROGRESS, .PROCESSING, .VALIDATING { background: #fdf0d0; color: #74500a; }
+.history { background: #f5f7f9; }
+.history ol { margin: 0; padding: 0; list-style: none; }
+.history li { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
