@@ -1,4 +1,4 @@
-# Dispute processing demo
+# AWS Event Driven Architecture Billing Dispute System
 
 https://www.youtube.com/watch?v=eQ_s2QaifH4
 
