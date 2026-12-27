@@ -1,5 +1,7 @@
 # Dispute processing demo
 
+https://www.youtube.com/watch?v=eQ_s2QaifH4
+
 A learning project with made-up data. A fraud analyst submits an Excel file of disputes. Each row is
 validated, queued and processed, and the analyst follows the progress on a web page.
 
